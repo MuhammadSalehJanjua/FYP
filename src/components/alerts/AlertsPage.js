@@ -73,11 +73,11 @@ const AlertsPage = () => {
     const getAlertIcon = (alertType) => {
         switch (alertType) {
             case 'cryptojacking_detected':
-                return '🚨';
+                return 'ALERT';
             case 'suspicious_activity':
-                return '⚠️';
+                return 'WARN';
             default:
-                return 'ℹ️';
+                return 'INFO';
         }
     };
 
@@ -111,7 +111,7 @@ const AlertsPage = () => {
                     <button onClick={() => navigate('/dashboard')} className="btn btn-secondary btn-sm">
                         ← Dashboard
                     </button>
-                    <h2>🚨 Alert Management</h2>
+                    <h2>Alert Management</h2>
                 </div>
                 <div className="nav-user">
                     <span className="user-name">{user?.full_name}</span>
@@ -127,7 +127,7 @@ const AlertsPage = () => {
             {/* Stats Overview */}
             <div className="alerts-stats">
                 <div className="stat-card alert-stat">
-                    <div className="stat-icon">⚠️</div>
+                    <div className="stat-icon">ALR</div>
                     <div className="stat-content">
                         <div className="stat-value">{stats?.total_alerts || 0}</div>
                         <div className="stat-label">Total Alerts</div>
@@ -135,7 +135,7 @@ const AlertsPage = () => {
                 </div>
 
                 <div className="stat-card alert-stat">
-                    <div className="stat-icon">🔔</div>
+                    <div className="stat-icon">NEW</div>
                     <div className="stat-content">
                         <div className="stat-value danger">{stats?.unread_alerts || 0}</div>
                         <div className="stat-label">Unread</div>
@@ -143,7 +143,7 @@ const AlertsPage = () => {
                 </div>
 
                 <div className="stat-card alert-stat">
-                    <div className="stat-icon">✅</div>
+                    <div className="stat-icon">ACK</div>
                     <div className="stat-content">
                         <div className="stat-value success">{stats?.acknowledged_alerts || 0}</div>
                         <div className="stat-label">Acknowledged</div>
@@ -210,7 +210,7 @@ const AlertsPage = () => {
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="form-input search-input"
                     />
-                    <span className="search-icon">🔍</span>
+                    <span className="search-icon">Search</span>
                 </div>
             </div>
 
@@ -308,7 +308,7 @@ const AlertsPage = () => {
                                                     className="btn btn-sm btn-primary"
                                                     title="View System"
                                                 >
-                                                    👁️
+                                                    View
                                                 </button>
                                             </div>
                                         </td>

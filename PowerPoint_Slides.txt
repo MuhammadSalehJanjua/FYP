@@ -1,0 +1,159 @@
+================================================================================
+SLIDE 1: TITLE & TEAM INTRODUCTION
+================================================================================
+
+Title:
+Cryptojacking Detection Using Machine Learning
+
+Subtitle:
+AI-Driven Framework for Real-Time Threat Detection
+
+Team Members:
+• [Your Name] - Project Lead
+• [Team Member 2] - [Role]
+• [Team Member 3] - [Role]
+
+Supervisor: [Supervisor Name]
+Institution: [University Name]
+Department: Computer Science / Software Engineering
+Academic Year: 2025-2026
+
+
+================================================================================
+SLIDE 2: PROBLEM STATEMENT & MOTIVATION
+================================================================================
+
+Problem Statement:
+• Rising cryptojacking attacks worldwide
+• Traditional antivirus struggles with detection
+• High false-positive rates
+• No real-time monitoring in existing solutions
+
+Impact:
+• Increased electricity costs and hardware degradation
+• System performance degradation
+• Unauthorized resource usage and security risks
+
+Motivation:
+• Develop AI-driven detection framework
+• Achieve detection accuracy greater than 90 percent
+• Real-time monitoring with minimal overhead
+• User-friendly dashboard interface
+
+
+================================================================================
+SLIDE 3: PREVIOUS EVALUATION COMMENTS
+================================================================================
+
+Architecture and Design:
+• Missing system architecture diagrams
+• Unclear data flow between components
+• No database schema defined
+
+Implementation:
+• Demo lacked backend functionality
+• ML models not trained on realistic data
+• No real-time monitoring capability
+• Used mock data instead of actual metrics
+
+Technical Gaps:
+• Missing VirusTotal API integration
+• No Windows monitoring agent
+• Frontend-only implementation
+
+Testing:
+• Limited testing methodology
+• No performance benchmarks
+• Insufficient model evaluation
+
+
+================================================================================
+SLIDE 4: COMMENTS ADDRESSED & PROGRESS
+================================================================================
+
+Overall Progress: 60 percent Complete
+
+Completed Phases:
+• Data Collection - VirusTotal and MalwareBazaar API clients
+• Static Analysis - PE analyzer and string extractor
+• ML Models - Random Forest and XGBoost with 90 percent accuracy
+• Monitoring Agent - Windows executable with real-time collection
+• Backend API - FastAPI with 20 plus endpoints
+
+Key Improvements:
+• Full backend infrastructure with JWT authentication
+• VirusTotal integration for process validation
+• Real-time ML inference engine
+• Windows monitoring agent - collects metrics every 5 seconds
+• Lightweight operation - less than 2 percent CPU overhead
+
+Statistics:
+• 3,500 plus lines of code
+• 20 plus API endpoints
+• 90 percent plus ML accuracy
+
+
+================================================================================
+SLIDE 5: TIMELINE - 8TH SEMESTER
+================================================================================
+
+January - February 2026:
+• Complete React dashboard components
+• Real-time monitoring charts
+• PostgreSQL database integration
+• Migrate from mock storage
+
+March 2026:
+• WebSocket for live updates
+• Email notification service
+• Dynamic analysis integration
+• Behavioral monitoring
+
+April 2026:
+• Comprehensive testing - unit, integration, performance
+• Security testing
+• ML model optimization
+• System optimization
+
+May 2026:
+• Complete documentation
+• Docker containerization
+• CI/CD pipeline
+• Final testing and presentation
+
+Milestones: Frontend (Mid-Feb), Database (End-Feb), Real-time Features (Mid-Mar), Testing (Mid-Apr), Deployment Ready (May)
+
+
+================================================================================
+SLIDE 6: DELIVERABLES & EXPECTED OUTCOMES
+================================================================================
+
+Deliverables:
+• Web Platform - Admin and user dashboards, real-time charts, alerts, reports
+• ML Models - Random Forest and XGBoost classifiers with evaluation reports
+• Monitoring Agent - Windows executable for real-time metrics collection
+• Backend API - 20 plus RESTful endpoints with authentication
+• Documentation - User manual, API docs, deployment guide
+
+Expected Outcomes:
+
+Technical:
+• Greater than 90 percent detection accuracy
+• Less than 1 percent false positive rate
+• Less than 1 second inference time
+• Real-time alerts under 5 seconds
+• Support for 100 plus concurrent systems
+
+Academic:
+• Novel feature engineering approach
+• ML algorithm comparison
+• Performance benchmarking
+• Research paper publication potential
+
+Impact:
+• Open-source security tool
+• Cost savings from prevented attacks
+• Improved security posture
+
+
+================================================================================

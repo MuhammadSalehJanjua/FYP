@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { systemsAPI, alertsAPI, metricsAPI } from '../../services/api';
+import ThemeToggle from '../ThemeToggle';
 import './Dashboard.css';
 
 const UserDashboard = () => {
@@ -68,13 +69,14 @@ const UserDashboard = () => {
             {/* Navigation */}
             <nav className="dashboard-nav">
                 <div className="nav-brand">
-                    <div className="brand-logo">🛡️</div>
+                    <div className="brand-logo">CD</div>
                     <div>
                         <h2 className="brand-title">CRYPTOJACKING DETECTOR</h2>
                         <p className="brand-subtitle">Personal Monitoring System</p>
                     </div>
                 </div>
                 <div className="nav-user">
+                    <ThemeToggle />
                     <span className="user-name">{user?.full_name}</span>
                     <span className="badge badge-success">User</span>
                     <button onClick={logout} className="btn btn-secondary btn-sm">
@@ -98,7 +100,7 @@ const UserDashboard = () => {
                         </>
                     ) : (
                         <div className="no-system-message">
-                            <p>⚠️ No system registered</p>
+                            <p>No system registered</p>
                             <p className="text-muted">Please contact your administrator</p>
                         </div>
                     )}
@@ -108,7 +110,7 @@ const UserDashboard = () => {
             {/* Stats Overview */}
             <div className="dashboard-stats">
                 <div className="stat-card clickable" onClick={() => navigate('/alerts')}>
-                    <div className="stat-icon">⚠️</div>
+                    <div className="stat-icon">ALR</div>
                     <div className="stat-content">
                         <div className={`stat-value ${activeAlerts > 0 ? 'danger' : ''}`}>
                             {activeAlerts}
@@ -119,7 +121,7 @@ const UserDashboard = () => {
                 </div>
 
                 <div className="stat-card clickable" onClick={() => system && navigate(`/system/${system.system_id}`)}>
-                    <div className="stat-icon">📊</div>
+                    <div className="stat-icon">CPU</div>
                     <div className="stat-content">
                         <div className="stat-value">
                             {latestMetrics ? `${latestMetrics.cpu?.cpu_percent?.toFixed(1)}%` : '--'}
@@ -129,7 +131,7 @@ const UserDashboard = () => {
                 </div>
 
                 <div className="stat-card clickable" onClick={() => system && navigate(`/system/${system.system_id}`)}>
-                    <div className="stat-icon">🧠</div>
+                    <div className="stat-icon">MEM</div>
                     <div className="stat-content">
                         <div className="stat-value">
                             {latestMetrics ? `${latestMetrics.memory?.memory_percent?.toFixed(1)}%` : '--'}
@@ -146,19 +148,19 @@ const UserDashboard = () => {
                     className="btn btn-primary"
                     disabled={!system}
                 >
-                    📈 View Live Monitoring
+                    View Live Monitoring
                 </button>
                 <button
                     onClick={() => navigate('/alerts')}
                     className="btn btn-secondary"
                 >
-                    🚨 View All Alerts
+                    View All Alerts
                 </button>
                 <button
                     onClick={() => navigate('/reports')}
                     className="btn btn-secondary"
                 >
-                    📊 Generate Report
+                    Generate Report
                 </button>
             </div>
 
@@ -172,7 +174,7 @@ const UserDashboard = () => {
                 </div>
                 {alerts.length === 0 ? (
                     <div className="empty-state">
-                        <div className="empty-icon">✓</div>
+                        <div className="empty-icon">OK</div>
                         <p className="empty-title">All Clear!</p>
                         <p className="empty-subtitle">No cryptojacking activity detected. Your system is being monitored 24/7.</p>
                     </div>
@@ -185,7 +187,7 @@ const UserDashboard = () => {
                                 onClick={() => navigate('/alerts')}
                             >
                                 <div className="alert-icon">
-                                    {alert.alert_type === 'cryptojacking_detected' ? '🚨' : 'ℹ️'}
+                                    {alert.alert_type === 'cryptojacking_detected' ? 'ALERT' : 'INFO'}
                                 </div>
                                 <div className="alert-content">
                                     <div className="alert-title">

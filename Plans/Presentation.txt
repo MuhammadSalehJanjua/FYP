@@ -1,0 +1,288 @@
+FYP PRESENTATION - CRYPTOJACKING DETECTION USING MACHINE LEARNING
+========================================================================
+
+SLIDE 1: THESIS TITLE & TEAM INTRODUCTION
+==========================================
+
+Title: Cryptojacking Detection Using Machine Learning
+
+Subtitle: AI-Driven Framework for Real-Time Threat Detection
+
+Team Members:
+- [Your Name] - Project Lead
+- [Team Member 2] - [Role if applicable]
+- [Team Member 3] - [Role if applicable]
+
+Supervisor: [Supervisor Name]
+
+Institution: [University Name]
+Department: Computer Science / Software Engineering
+Academic Year: 2025-2026
+
+
+SLIDE 2: PROBLEM STATEMENT & MOTIVATION
+========================================
+
+Problem Statement:
+- Cryptojacking attacks are rising, with malicious actors illegally mining cryptocurrency using victim's computing resources
+- Traditional antivirus solutions struggle to detect sophisticated cryptojacking malware
+- High false-positive rates in existing detection methods
+- Need for real-time, accurate threat detection system
+
+Impact:
+- 💰 Financial losses due to increased electricity costs
+- ⚡ Degraded system performance and reduced hardware lifespan
+- 🔒 Security vulnerabilities and unauthorized resource usage
+- 📊 Difficulty in monitoring distributed systems
+
+Motivation:
+✓ Develop an AI-driven detection framework combining:
+  - Static analysis of executable files
+  - Dynamic behavioral monitoring
+  - Machine learning classification
+✓ Achieve >90% accuracy with <1% false positive rate
+✓ Provide real-time monitoring with minimal resource overhead
+✓ Create user-friendly dashboard for non-technical users
+
+
+SLIDE 3: PREVIOUS EVALUATION COMMENTS
+======================================
+
+Key Feedback from Last Presentation:
+
+1. Architecture & Design:
+   ⚠️ Need clearer system architecture diagrams
+   ⚠️ Data flow between components should be better documented
+   ⚠️ Missing database design and schema
+
+2. Implementation Concerns:
+   ⚠️ Proof of concept demo lacked backend functionality
+   ⚠️ ML models were not trained on realistic datasets
+   ⚠️ No real-time monitoring capability demonstrated
+   ⚠️ Mock data used instead of actual system metrics
+
+3. Technical Gaps:
+   ⚠️ Missing integration with threat intelligence APIs (VirusTotal)
+   ⚠️ No monitoring agent for Windows systems
+   ⚠️ Frontend-only implementation without backend support
+
+4. Testing & Validation:
+   ⚠️ Limited testing methodology
+   ⚠️ No performance benchmarks provided
+   ⚠️ Insufficient model evaluation metrics
+
+
+SLIDE 4: COMMENTS ADDRESSED / PROGRESS
+=======================================
+
+✅ PHASE 1: Research & Data Collection (100% Complete)
+   - Implemented VirusTotal and MalwareBazaar API clients
+   - Created sample manager with rate limiting
+   - Metadata storage and tracking system
+
+✅ PHASE 2: Static Analysis Module (100% Complete)
+   - PE file analyzer (headers, sections, imports)
+   - String extractor (crypto addresses, mining pools)
+   - Feature builder for structured datasets
+
+✅ PHASE 5: Machine Learning Models (100% Complete)
+   - Random Forest Classifier with 90%+ accuracy
+   - XGBoost model with hyperparameter tuning
+   - Achieved targets: Accuracy ≥90%, Recall ≥85%, Precision ≥88%
+   - Model persistence (.pkl files) for deployment
+
+✅ PHASE 6: Real-Time Monitoring Agent (100% Complete)
+   - Windows executable (.exe) built with PyInstaller
+   - Collects CPU, Memory, Network metrics every 5 seconds
+   - Filters processes (>5% usage), calculates SHA256 hashes
+   - Sends batch updates to backend every 30 seconds
+   - Lightweight: <2% CPU, <50MB RAM usage
+
+✅ PHASE 7: Backend API Development (100% Complete)
+   - FastAPI with 20+ endpoints across 5 modules:
+     ✓ Authentication (JWT-based, bcrypt password hashing)
+     ✓ Systems management
+     ✓ Metrics processing with real-time ML inference
+     ✓ Alerts management
+     ✓ Report generation
+   - VirusTotal API integration for hash verification
+   - Auto-generated API documentation (Swagger UI)
+
+⚠️ PHASE 8: Frontend Dashboard (Partial - 20% Complete)
+   - React application setup with routing, charts library
+   - Cyber-security themed UI design (dark mode, neon green)
+   - Components in progress: Admin/User dashboards, monitoring charts
+
+📊 Current Overall Progress: ~60% Complete
+
+
+Key Improvements Made:
+======================
+✓ Comprehensive system architecture with detailed diagrams
+✓ Complete backend infrastructure with RESTful API
+✓ Trained ML models using realistic feature engineering
+✓ Real-time monitoring capability with Windows agent
+✓ VirusTotal integration for threat validation
+✓ Modular, production-ready codebase
+
+
+SLIDE 5: TIMELINE FOR IMPLEMENTATION IN 8TH SEMESTER
+=====================================================
+
+JANUARY 2026 - FEBRUARY 2026
+Week 1-2: Frontend Development Sprint
+- Complete React dashboard components (Admin & User panels)
+- Implement real-time monitoring charts with Recharts
+- Build alert management interface
+- Create report generation UI
+
+Week 3-4: Database Migration & Integration
+- Set up PostgreSQL/MongoDB database
+- Migrate from mock in-memory storage
+- Implement data persistence layer
+- Database schema optimization
+
+
+MARCH 2026
+Week 1-2: Real-Time Features & Notifications
+- Implement WebSocket for live updates
+- Email notification service (SMTP)
+- Push notifications for critical alerts
+- System status dashboard
+
+Week 3-4: Dynamic Analysis Integration
+- Cuckoo Sandbox configuration (optional/extended feature)
+- Behavioral monitoring scripts
+- Feature engineering for dynamic analysis
+
+
+APRIL 2026
+Week 1-2: Testing & Quality Assurance
+- Unit tests with pytest (backend)
+- Integration tests (API endpoints)
+- Frontend component tests
+- Performance benchmarks
+- Security testing & penetration testing
+
+Week 3-4: Optimization & Fine-tuning
+- ML model optimization
+- Database query optimization
+- Frontend bundle size reduction
+- Caching implementation (Redis)
+
+
+MAY 2026
+Week 1-2: Documentation & Deployment
+- Complete user manual
+- API documentation (extended)
+- Deployment guide
+- Docker containerization
+- CI/CD pipeline setup
+
+Week 3-4: Final Testing & Presentation Prep
+- End-to-end system validation
+- User acceptance testing
+- Performance stress testing
+- Final presentation preparation
+- Demo environment setup
+
+
+MILESTONES:
+===========
+✓ Mid-February: Frontend dashboard fully functional
+✓ End of February: Database integration complete
+✓ Mid-March: Real-time monitoring live
+✓ End of March: Dynamic analysis integrated
+✓ Mid-April: Testing phase complete
+✓ End of April: System optimized
+✓ Mid-May: Deployment ready
+✓ End of May: Final presentation & delivery
+
+
+SLIDE 6: DELIVERABLES / OUTCOMES
+=================================
+
+Primary Deliverables:
+=====================
+
+1. 🖥️ Complete Web-Based Platform
+   - Admin dashboard for system overview
+   - User dashboard for individual system monitoring
+   - Real-time charts (CPU, Memory, Network)
+   - Alert management system
+   - Report generation (PDF/CSV)
+
+2. 🤖 Machine Learning Models
+   - Trained Random Forest classifier (.pkl)
+   - Trained XGBoost classifier (.pkl)
+   - Feature extraction pipeline
+   - Model evaluation reports with metrics
+
+3. 🔍 Windows Monitoring Agent
+   - Standalone .exe for Windows systems
+   - Real-time metrics collection
+   - Process hash calculation
+   - Local JSON storage with rolling window
+   - Batch API communication
+
+4. 🌐 FastAPI Backend
+   - 20+ RESTful API endpoints
+   - JWT authentication system
+   - ML inference engine
+   - VirusTotal integration
+   - Alert generation system
+
+5. 📊 Comprehensive Documentation
+   - User manual with installation guide
+   - API documentation (Swagger/OpenAPI)
+   - System architecture diagrams
+   - Deployment guide
+   - Research paper/thesis document
+
+
+Expected Outcomes:
+==================
+
+Technical Achievements:
+✓ >90% cryptojacking detection accuracy
+✓ <1% false positive rate
+✓ <1 second inference time
+✓ <2% CPU overhead for monitoring agent
+✓ Real-time alert generation (<5 seconds latency)
+✓ Scalable architecture supporting 100+ concurrent systems
+
+Academic Contributions:
+✓ Novel feature engineering approach for cryptojacking detection
+✓ Comparative analysis of ML algorithms (RF vs XGBoost)
+✓ Performance benchmarking against existing solutions
+✓ Potential research paper publication
+
+Practical Impact:
+✓ Open-source tool for enterprises and individuals
+✓ Cost savings from prevented cryptojacking attacks
+✓ Improved security posture for monitored systems
+✓ Educational resource for cybersecurity students
+
+
+Future Enhancements (Post-Submission):
+=======================================
+- Mobile app for iOS/Android
+- Network-wide deployment dashboard
+- Additional ML models (LSTM for time-series)
+- Browser extension for web-based mining detection
+- Cloud deployment (AWS/Azure)
+
+
+========================================================================
+END OF PRESENTATION CONTENT
+========================================================================
+
+NOTES FOR PRESENTER:
+====================
+- Total slides: 6
+- Estimated presentation time: 15-20 minutes
+- Allow 5-10 minutes for Q&A
+- Be prepared to demo the live system
+- Have backup slides ready for technical deep-dives if requested
+- Practice transitions between slides
+- Emphasize the 60% completion status and clear 8th semester roadmap

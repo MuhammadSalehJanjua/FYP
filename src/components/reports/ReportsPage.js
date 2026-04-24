@@ -101,7 +101,7 @@ const ReportsPage = () => {
                     <button onClick={() => navigate('/dashboard')} className="btn btn-secondary btn-sm">
                         ← Dashboard
                     </button>
-                    <h2>📊 Report Management</h2>
+                    <h2>Report Management</h2>
                 </div>
                 <div className="nav-user">
                     <span className="user-name">{user?.full_name}</span>
@@ -117,7 +117,7 @@ const ReportsPage = () => {
             {/* Stats - Simplified */}
             <div className="reports-stats">
                 <div className="stat-card">
-                    <div className="stat-icon">📄</div>
+                    <div className="stat-icon">REP</div>
                     <div className="stat-content">
                         <div className="stat-value">{reports.length}</div>
                         <div className="stat-label">Total Reports</div>
@@ -125,7 +125,7 @@ const ReportsPage = () => {
                 </div>
 
                 <div className="stat-card">
-                    <div className="stat-icon">✅</div>
+                    <div className="stat-icon">OK</div>
                     <div className="stat-content">
                         <div className="stat-value">
                             {reports.filter(r => r.status === 'completed').length}
@@ -135,7 +135,7 @@ const ReportsPage = () => {
                 </div>
 
                 <div className="stat-card">
-                    <div className="stat-icon">🖥️</div>
+                    <div className="stat-icon">SYS</div>
                     <div className="stat-content">
                         <div className="stat-value">{system ? system.system_name : 'No System'}</div>
                         <div className="stat-label">Your System</div>
@@ -150,7 +150,7 @@ const ReportsPage = () => {
                     className="btn btn-primary"
                     disabled={!system}
                 >
-                    ➕ Generate New Report
+                    Generate New Report
                 </button>
                 {!system && (
                     <p className="text-muted" style={{ marginLeft: '1rem' }}>
@@ -273,7 +273,7 @@ const ReportsPage = () => {
                             <div key={report.report_id} className="report-card">
                                 <div className="report-header">
                                     <div className="report-icon">
-                                        {report.format === 'pdf' ? '📄' : '📊'}
+                                        {report.format === 'pdf' ? 'PDF' : 'CSV'}
                                     </div>
                                     <div>
                                         <h3 className="report-title">Report #{report.report_id}</h3>
@@ -305,7 +305,7 @@ const ReportsPage = () => {
 
                                 <div className="report-footer">
                                     <button className="btn btn-sm btn-primary" title="Download (Coming soon)">
-                                        📥 Download
+                                        Download
                                     </button>
                                 </div>
                             </div>

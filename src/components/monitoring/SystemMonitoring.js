@@ -102,7 +102,7 @@ const SystemMonitoring = () => {
                 <div className="status-card">
                     <div className="status-card-header">
                         <span className="status-card-title">CPU Usage</span>
-                        <span className="status-card-icon">💻</span>
+                        <span className="status-card-icon">CPU</span>
                     </div>
                     <div className="status-card-value">{latestMetric.cpu?.toFixed(1)}%</div>
                     <div className="status-card-bar">
@@ -116,7 +116,7 @@ const SystemMonitoring = () => {
                 <div className="status-card">
                     <div className="status-card-header">
                         <span className="status-card-title">Memory Usage</span>
-                        <span className="status-card-icon">🧠</span>
+                        <span className="status-card-icon">MEM</span>
                     </div>
                     <div className="status-card-value">{latestMetric.memory?.toFixed(1)}%</div>
                     <div className="status-card-bar">
@@ -130,7 +130,7 @@ const SystemMonitoring = () => {
                 <div className="status-card">
                     <div className="status-card-header">
                         <span className="status-card-title">Network (KB)</span>
-                        <span className="status-card-icon">🌐</span>
+                        <span className="status-card-icon">NET</span>
                     </div>
                     <div className="status-card-value">
                         ↑ {latestMetric.networkSent?.toFixed(0)} / ↓ {latestMetric.networkRecv?.toFixed(0)}
@@ -141,7 +141,7 @@ const SystemMonitoring = () => {
                     <div className="status-card-header">
                         <span className="status-card-title">System Status</span>
                         <span className="status-card-icon">
-                            {system?.status === 'normal' || system?.status === 'online' ? '🟢' : '🔴'}
+                            {system?.status === 'normal' || system?.status === 'online' ? 'ONLINE' : (system?.status || 'STATE')}
                         </span>
                     </div>
                     <div className="status-card-value">{system?.status || 'Unknown'}</div>

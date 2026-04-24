@@ -1,0 +1,280 @@
+Chapter 2: Software Requirements Specification
+(SRS)
+Introduction
+The purpose of this SRS is to define the functional and non-functional requirements, key system features,
+use cases, and development plans necessary to design and implement the system successfully.
+Cryptojacking, a form of cyberattack where an attacker secretly utilizes another user’s computing
+resources for cryptocurrency mining, has become increasingly common in recent years. It not only
+degrades device performance but also poses severe energy and hardware efficiency issues. Traditional
+signature-based detection systems are ineffective against modern, adaptive cryptojacking malware that
+employs obfuscation and dynamic resource throttling techniques.
+This project aims to address this problem by developing an AI-driven detection framework that combines
+static, dynamic, and vision-based analysis with machine learning algorithms such as Random Forest
+and XGBoost. The system will be capable of analyzing both web-based and host-based cryptojacking
+samples, identifying malicious behavior patterns, and alerting users in real time.
+The SRS defines how the system will gather, analyze, and classify cryptojacking attacks using structured
+data and sandbox-based behavioral metrics. It also details the software’s performance expectations, user
+interactions, and constraints to ensure a realistic and scalable cybersecurity solution.
+2.1 List of Features
+1. The system will collect cryptojacking samples from reliable online repositories such as VirusTotal
+and MalwareBazaar through their APIs.
+2. It will perform static analysis to extract signatures, API calls, and embedded scripts without
+executing the samples.
+3. It will perform dynamic analysis using a sandbox environment (e.g., Cuckoo Sandbox) to observe
+real-time system behavior such as CPU usage, memory patterns, and network traffic.
+4. The system will incorporate a vision-based analysis layer by converting time-series resource
+usage data into heatmaps or images for further visual pattern recognition.
+5. Features from static, dynamic, and visual data will be combined into a structured dataset through
+feature engineering techniques.
+6. The system will train and evaluate multiple machine learning models including Random Forest
+for baseline pattern recognition, XGBoostfor high-accuracy classification using optimized gradient
+boosting, and Convolutional Neural Networks (CNNs) for detecting cryptojacking behavior from
+visual or time-series heatmap patterns.
+7. The system will include a real-time monitoring agent that runs in the background to detect active
+cryptojacking activity on live systems.
+8. The system will provide an interactive, user-friendly monitoring dashboard that alerts users not only
+about suspicious cryptojacking activity in real time but also provides the interactive dashboard
+giving visualization by insights
+2.2 Functional Requirements
+2.2.1 Role-Based System Access and Control
+• User Registration and Login:
+The system must allow both users and admins to create accounts and log in securely using
+authentication credentials.
+• Role-Based Access:
+The system must restrict normal users to view only their own system data, while admins can
+monitor all registered systems.
+• System Registration:
+Admins must be able to register multiple systems (e.g., lab computers) under their account for
+centralized monitoring.
+• Account Management:
+Admins must be able to add, edit, or remove user accounts and associated systems.
+2.2.2 Monitoring Agent Operations
+• Background Monitoring:
+The monitoring agent must continuously collect CPU, GPU, memory, and network usage metrics
+in the background.
+• Anomaly Detection:
+The agent must send data to the trained ML model for analysis and detect cryptojacking behavior
+in real time.
+• Alert Triggering:
+If suspicious activity is detected, the agent must generate an alert containing the timestamp,
+system ID, and abnormal metrics.
+• Secure Data Transfer:
+The monitoring agent must securely send collected metrics to the server without exposing
+sensitive system information.
+• Lightweight Operation:
+The agent must run with minimal system resource consumption to avoid performance
+degradation.
+2.2.3 Dashboard and Visualization
+• Centralized Dashboard:
+The admin dashboard must display all registered systems and their current status (Normal,
+Suspicious, or Alert).
+• Real-Time Visualization:
+The system must visualize system performance metrics (CPU, Memory, Network I/O) in real time
+through line graphs or charts.
+• System Overview Panel:
+Each monitored device must have a detailed view showing its latest resource usage and recent
+alerts.
+• Alert Notifications:
+The dashboard must display visual notifications when any system triggers a cryptojacking alert.
+• Filtering and Sorting:
+Admins must be able to filter systems by name, ID, or alert status to quickly identify problematic
+devices.
+2.2.4 Machine Learning Detection Module (Backend)
+• Model Integration:
+The backend must utilize trained ML models (e.g., Random Forest, XGBoost, or CNN) to classify
+system behavior as benign or cryptojacking.
+• Real-Time Inference:
+The model must process incoming data streams from monitoring agents and return predictions
+within one second.
+• Model Retraining (Admin-only):
+Admins or developers must have access to retrain models using updated datasets (outside user
+interface).
+• Result Logging:
+Each detection result must be logged with the corresponding confidence score and time of
+inference.
+2.2.5 Security and Data Management
+• Data Encryption:
+All transmitted data between the monitoring agent and server must be encrypted using secure
+protocols (e.g., HTTPS or SSL).
+• Local Storage:
+The system must store logs and reports securely on the server, accessible only to authorized
+users.
+• Access Control:
+Each user and admin must only access data relevant to their permissions and systems.
+2.2.6 System Maintenance and Administration
+• System Health Monitoring:
+Admins must be able to monitor the health of the monitoring agents (online/offline status).
+• Error Logging:
+The system must record internal errors and provide diagnostic information for troubleshooting.
+• Backup and Recovery:
+The system must allow data backups and restoration of reports, logs, and user configurations.
+• Scalability:
+The system must support monitoring of multiple systems simultaneously without performance loss.
+2.2.7 Notification System (Email & In-App Alerts)
+• Email Alerts:
+The system must automatically send email notifications to admins when a cryptojacking event or
+abnormal system behavior is detected.
+• In-App Notifications:
+The dashboard must display in-app alert banners or pop-up notifications indicating affected
+systems and their status.
+• Notification Settings:
+Admins must be able to enable, disable, or customize notification preferences (e.g., immediate
+alerts, daily summaries).
+2.2.8 Report Generation, Logs, and Auto Report Scheduler
+• Automatic Alert Reports:
+When a cryptojacking event is detected, the system must automatically generate a detailed report
+containing the timestamp, affected system, and abnormal resource usage metrics (CPU,
+Memory, Network I/O).
+• Manual Report Generation:
+Admins must be able to manually generate reports at any time, even when no alert has occurred,
+for system performance audits and record keeping, reports must be downloadable in PDF and
+CSV formats and optionally shareable through email for administrative purposes.
+• Historical Logs and Storage:
+The system must store historical logs of detection events, system performance data, and
+previously generated reports for analysis and comparison.
+• Scheduled Report Generation:
+The system must allow admins to set automated report generation schedules (daily, weekly, or
+monthly) for selected systems or all monitored devices.
+• Customizable Timeframes and Metrics:
+Admins must be able to specify the report timeframe (e.g., last 7 days, last 30 days) and choose
+which metrics (CPU, GPU, Memory, Network I/O) to include.
+2.3 Non-Functional Requirements
+2.3.1 Performance Requirements
+1. The system should process and visualize collected system metrics (CPU, GPU, and memory usage)
+in real-time or near real-time without noticeable delay.
+2. The trained ML models should classify data samples with a response time of less than 1 second
+per prediction during dashboard use.
+3. The system should efficiently handle datasets of up to 10,000 samples during training without
+critical performance degradation.
+4. The visualization dashboard should render graphs and performance metrics smoothly, ensuring
+updates occur every 5 seconds in monitoring mode.
+2.3.2 Reliability Requirements
+1. The system should maintain stable operation during long-running monitoring sessions, without
+crashes or data loss.
+2. All collected datasets, trained models, and visualizations should be stored persistently to prevent
+accidental data loss.
+3. In case of unexpected shutdowns, the system should recover the last session logs and metrics
+automatically.
+2.3.3 Scalability Requirements
+1. The system architecture should support future expansion, allowing addition of new data sources
+or ML models (e.g., CNNs) without major redesign.
+2. The backend should handle increased dataset size and additional features without significant
+latency.
+3. The architecture should support distributed data collection and model training for larger-scale
+experiments in future versions.
+2.3.4 Usability Requirements
+1. The dashboard should present all system metrics, graphs, and model results in an intuitive, easyto-read format.
+2. Users should be able to interact with the interface to view model comparisons, feature
+importances, and system performance trends clearly.
+3. Graphs and metrics should use clear labeling and color coding for CPU, GPU, memory, and network
+data.
+4. The dashboard design should be responsive and accessible through standard desktop web
+browsers.
+2.3.5 Security Requirements
+1. The system should isolate malware analysis in sandbox environments, preventing any possibility of
+host infection.
+2. Access to the dataset and trained models should be restricted to authorized users only.
+3. All sample downloads and analysis must occur in controlled or virtualized environments with
+network restrictions.
+4. Sensitive data such as API keys or sample hashes should be securely stored and never exposed in
+plain text within the codebase.
+2.3.6 Maintainability Requirements
+1. The system codebase should be modular, separating data collection, feature extraction, ML
+modeling, and dashboard components for easier maintenance.
+2. All modules should be well-documented, including setup instructions, code comments, and
+dependency lists.
+3. The system should allow version control through Git to enable easy tracking of model updates and
+dataset revisions.
+4. Configuration files should be easily editable to modify dataset paths, training parameters, or
+visualization settings without changing code.
+2.3.7 Portability Requirements
+1. The system should run on major operating systems supporting Python and Node.js (e.g., Windows,
+Linux).
+2. The trained ML models should be portable and loadable across compatible Python environments.
+2.3.8 Availability Requirements
+1. The system should ensure that core dashboard functionalities (data visualization and model
+display) remain available even if model retraining or background tasks are running.
+2. Logging mechanisms should ensure data continuity in case of temporary disconnections or
+sandbox downtime.
+3. The platform should be accessible within the local research network or secured cloud environment
+for internal demonstration.
+2.3.9 Accuracy Requirements
+1. The ML models (Random Forest, XGBoost, CNN) should achieve at least 90% classification
+accuracy on the test dataset.
+2. Precision and recall should be prioritized over raw accuracy to minimize false negatives (missed
+cryptojacking activity).
+3. The system should maintain consistent performance across multiple dataset versions (≤5%
+variance).
+2.3.10 Ethical & Legal Compliance
+1. All malware samples must be collected from legitimate sources such as VirusTotal and
+MalwareBazaar, following ethical research practices.
+2. The research system should never intentionally deploy or spread malware; it is strictly for detection
+and analysis purposes.
+3. Collected malware must remain stored in isolated sandboxes and should not be shared publicly in
+binary form.
+2.4 Use Cases
+2.4.1 Use Case 1: User and Admin Authentication
+• Actors:
+Users, Admin
+• Description:
+This use case describes the process where users and admins securely log in to access their
+respective dashboards. Users can view their own system metrics, while admins can view all
+connected systems.
+Flow:
+2.4.2 Use Case 2: Real-Time System Monitoring
+• Actors:
+Users, Monitoring Agent, Admin
+• Description:
+This use case handles continuous collection and display of real-time metrics (CPU, memory,
+network, GPU usage) from monitored systems.
+Flow:
+2.4.3 Use Case 3: Alert Detection and Reporting
+• Actors:
+Admin, Monitoring Agent
+• Description:
+This use case describes how the system detects cryptojacking activity and generates an alert report
+with all key metrics and timestamps.
+Flow:
+2.4.4 Use Case 4: Dashboard Visualization and Management
+• Actors:
+Admin, User
+• Description:
+This use case manages how system performance, alerts, and status information are visualized on
+the dashboard.
+Flow:
+2.4.5 Use Case 5: Security and Data Management
+• Actors:
+Admin, System
+• Description:
+This use case defines how data is securely transmitted, stored, and managed to ensure the integrity
+of system metrics and logs.
+Flow:
+2.5 Software Development Plan
+2.5.1 Development Methodology
+The Agile methodology will be followed. Development will proceed in six sprints, each focusing on a
+specific goal, allowing iterative improvement and regular feedback.
+2.5.2 Phases of Development
+Phase 1: Research and Requirement Analysis
+• Identify all cryptojacking attack vectors and related studies.
+• Define functional and technical requirements.
+• Select APIs (VirusTotal, MalwareBazaar) and plan the data collection pipeline.
+Phase 2: Data Collection and Static Analysis Module
+• Implement modules for fetching and parsing malware samples.
+• Perform static analysis using tools such as YARA and PEframe.
+• Extract basic static features and store them securely.
+Phase 3: Dynamic Analysis and Sandbox Configuration
+• Configure sandbox (Cuckoo Sandbox) for malware execution.
+• Collect CPU, memory, and network usage logs.
+• Preprocess logs for feature extraction.
+Phase 4: Feature Engineering and ML Model Development
+• Clean, normalize, and merge static and dynamic data.
+• Train ML models (Random Forest, XGBoost) and evaluate results.
+• Perform feature importance analysis and fine-tune hyperparameters.
+Phase 5: Real-Time Monitoring and Dashboard Development
+• Develop a real-time system monitoring agent.
+• Create a front-end dashboard for results of visualization, alerts, and report generation.
+• Integrate model inference with APIs.
+Phase 6: Testing, Optimization, and Documentation
+• Conduct performance and security testing.
+• Optimize model accuracy and reduce false positives.
+• Document the entire project including system architecture, usage guides, and research findings

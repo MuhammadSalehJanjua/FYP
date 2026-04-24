@@ -17,19 +17,21 @@ const SystemCard = ({ system, onClick }) => {
         }
     };
 
-    const getStatusIcon = (status) => {
+    const getStatusLabel = (status) => {
         switch (status?.toLowerCase()) {
             case 'online':
             case 'normal':
-                return '🟢';
+                return 'ONLINE';
             case 'suspicious':
-                return '🟡';
+                return 'SUSPICIOUS';
             case 'alert':
-                return '🔴';
+                return 'ALERT';
             case 'offline':
-                return '⚫';
+                return 'OFFLINE';
+            case 'stale':
+                return 'STALE';
             default:
-                return '⚪';
+                return 'UNKNOWN';
         }
     };
 
@@ -41,7 +43,7 @@ const SystemCard = ({ system, onClick }) => {
                     <p className="system-id">{system.system_id}</p>
                 </div>
                 <div className={`system-status ${getStatusColor(system.status)}`}>
-                    <span className="status-icon">{getStatusIcon(system.status)}</span>
+                    <span className="status-icon">{getStatusLabel(system.status)}</span>
                     <span className="status-text">{system.status || 'Unknown'}</span>
                 </div>
             </div>

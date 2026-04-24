@@ -81,7 +81,7 @@ const AdminDashboard = () => {
             {/* Navigation */}
             <nav className="dashboard-nav">
                 <div className="nav-brand">
-                    <h2>🔒 Cryptojacking Detector</h2>
+                    <h2>Cryptojacking Detector</h2>
                 </div>
                 <div className="nav-user">
                     <span className="user-name">{user?.full_name}</span>
@@ -95,7 +95,7 @@ const AdminDashboard = () => {
             {/* Stats Overview */}
             <div className="dashboard-stats">
                 <div className="stat-card">
-                    <div className="stat-icon">🖥️</div>
+                    <div className="stat-icon">SYS</div>
                     <div className="stat-content">
                         <div className="stat-value">{systems.length}</div>
                         <div className="stat-label">Total Systems</div>
@@ -103,7 +103,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div className="stat-card">
-                    <div className="stat-icon">⚠️</div>
+                    <div className="stat-icon">ALR</div>
                     <div className="stat-content">
                         <div className="stat-value">{stats?.total_alerts || 0}</div>
                         <div className="stat-label">Total Alerts</div>
@@ -111,7 +111,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div className="stat-card">
-                    <div className="stat-icon">🔔</div>
+                    <div className="stat-icon">NEW</div>
                     <div className="stat-content">
                         <div className="stat-value">{stats?.unread_alerts || 0}</div>
                         <div className="stat-label">Unread Alerts</div>
@@ -119,7 +119,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div className="stat-card">
-                    <div className="stat-icon">✅</div>
+                    <div className="stat-icon">ACK</div>
                     <div className="stat-content">
                         <div className="stat-value">{stats?.acknowledged_alerts || 0}</div>
                         <div className="stat-label">Acknowledged</div>
@@ -133,19 +133,19 @@ const AdminDashboard = () => {
                     onClick={() => setShowAddSystem(true)}
                     className="btn btn-primary"
                 >
-                    ➕ Add New System
+                    Add New System
                 </button>
                 <button
                     onClick={() => navigate('/alerts')}
                     className="btn btn-secondary"
                 >
-                    📋 View All Alerts
+                    View All Alerts
                 </button>
                 <button
                     onClick={() => navigate('/reports')}
                     className="btn btn-secondary"
                 >
-                    📊 Generate Report
+                    Generate Report
                 </button>
             </div>
 
@@ -244,7 +244,7 @@ const AdminDashboard = () => {
                         {alerts.slice(0, 5).map((alert) => (
                             <div key={alert.alert_id} className="alert-item">
                                 <div className="alert-icon">
-                                    {alert.alert_type === 'cryptojacking_detected' ? '🚨' : 'ℹ️'}
+                                    {alert.alert_type === 'cryptojacking_detected' ? 'ALERT' : 'INFO'}
                                 </div>
                                 <div className="alert-content">
                                     <div className="alert-title">

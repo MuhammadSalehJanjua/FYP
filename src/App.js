@@ -32,6 +32,27 @@ const ProtectedRoute = ({ children }) => {
   return isAuthenticated ? children : <Navigate to="/login" replace />;
 };
 
+// Public Route - redirect to dashboard if already logged in
+const PublicRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#0f172a'
+      }}>
+        <div className="spinner"></div>
+      </div>
+    );
+  }
+
+  return isAuthenticated ? <Navigate to="/dashboard" replace /> : children;
+};
+
 // Dashboard Router - shows admin or user dashboard based on role
 const DashboardRouter = () => {
   const { isAdmin } = useAuth();
@@ -43,8 +64,10 @@ function App() {
     <AuthProvider>
       <Router>
         <Routes>
-          {/* Public Routes */}
-          <Route path="/login" element={<Login />} />
+          {/* Public Routes - redirect to dashboard if logged in */}
+          <Route path="/login" element={
+            <PublicRoute><Login /></PublicRoute>
+          } />
           <Route path="/register" element={<Register />} />
 
           {/* Protected Routes */}
@@ -81,9 +104,9 @@ function App() {
             }
           />
 
-          {/* Default redirect */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          {/* Default redirect -> login */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </Router>
     </AuthProvider>
